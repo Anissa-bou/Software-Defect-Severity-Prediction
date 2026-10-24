@@ -1,21 +1,4 @@
-# PFE_IL_Defect_Prediction
-Projet de fin d’études M2 IL consacré à la prédiction de la sévérité des défauts logiciels. Reproduction d’études de référence, analyse des métriques statiques, des embeddings et des métriques de processus, puis développement d’un prototype.
+# Software Defect Severity Prediction
+This project aims to predict software defect severity using traditional and novel object-oriented metrics. Unlike conventional software defect prediction, which focuses on classifying software modules as defective or non-defective, this project adopts a severity-aware classification approach to distinguish software modules according to their defect criticality.
 
-
-# Prédiction de la sévérité des défauts logiciels
-
-## Objectif du projet
-
-Ce projet vise à étudier la prédiction des défauts logiciels et de leur sévérité à l'aide de méthodes d'apprentissage automatique et de représentations du code.
-
-## Phase 1 — Reproduction de l'étude de référence
-
-L'objectif est de réimplémenter les expériences de référence sur la prédiction de la sévérité, en utilisant les mêmes données, les mêmes méthodes et le même protocole expérimental, puis de reproduire les courbes analytiques.
-
-## Organisation
-
-- `phase1_severity/` : code, expériences, résultats et figures de la phase 1.
-
-## État d'avancement
-
-
+The proposed approach is evaluated on 17 Java software projects from the PROMISE repository. It investigates whether object-oriented metrics can effectively support the identification of software modules associated with different levels of defect severity.

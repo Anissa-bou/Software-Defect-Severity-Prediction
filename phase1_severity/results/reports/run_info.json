@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "n_splits": 10,
+  "n_bootstrap": 1000,
+  "labels_in_order": [
+    "HEALTHY",
+    "SLIGHTLY_DEFECTED",
+    "SERIOUSLY_DEFECTED"
+  ],
+  "preprocessing": [
+    "Remplacement des valeurs manquantes par la médiane",
+    "Standardisation des métriques"
+  ],
+  "model": "OneVsRestClassifier(LogisticRegression(solver='lbfgs', max_iter=5000))",
+  "cv": "Validation croisée stratifiée en 10 folds ; mêmes divisions pour toutes les configurations",
+  "bootstrap": "Intervalle de confiance à 95 % calculé sur les 10 scores des folds, avec remise",
+  "mann_whitney": "Pour chaque classe, comparaison des probabilités prédites entre les classes réelles et les autres classes ; test unilatéral ; correction de Holm sur les 3 classes de chaque configuration",
+  "wilcoxon": "Comparaison de chaque configuration avec Basic sur les scores AUC-OVR et F1-macro des 10 folds ; test bilatéral ; correction de Holm sur les 3 comparaisons de chaque mesure",
+  "important": "bug_count sert uniquement à vérifier les données et n'est jamais utilisé comme entrée du modèle. Les 9 étiquettes manquantes des fichiers proposés et complets sont récupérées depuis basic_dataset pendant la préparation."
+}

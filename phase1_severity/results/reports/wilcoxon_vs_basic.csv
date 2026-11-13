@@ -1,0 +1,7 @@
+metric,comparison,mean_fold_difference,wilcoxon_statistic,p_value,p_value_holm_within_metric,significant_0_05_after_holm
+auc_ovr,New — 10 proposed metrics vs Basic — 20 traditional metrics,-0.008879392075606419,9.0,0.05933611988090862,0.05933611988090862,False
+auc_ovr,Selected — 20 traditional + 6 proposed vs Basic — 20 traditional metrics,0.021437236470090725,1.0,0.0069104298078147995,0.020731289423444398,True
+auc_ovr,Full — all 30 metrics vs Basic — 20 traditional metrics,0.02167633073147037,1.0,0.0069104298078147995,0.020731289423444398,True
+f1_macro,New — 10 proposed metrics vs Basic — 20 traditional metrics,-0.04413881801176674,0.0,0.005062032126267864,0.015186096378803592,True
+f1_macro,Selected — 20 traditional + 6 proposed vs Basic — 20 traditional metrics,0.03553034219381253,0.0,0.005062032126267864,0.015186096378803592,True
+f1_macro,Full — all 30 metrics vs Basic — 20 traditional metrics,0.03725381060715695,0.0,0.005062032126267864,0.015186096378803592,True

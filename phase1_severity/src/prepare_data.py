@@ -1,16 +1,4 @@
 
-"""Prépare les quatre jeux de données pour le projet Phase 1.
-
-Ce script prépare les données et vérifie leur contenu.
-Il n'entraîne aucun modèle.
-
-Exemple avec le fichier ZIP :
-    python prepare_data.py --zip "C:\\Users\\lenovo\\Downloads\\bug_not_binarized.zip"
-
-Exemple avec un dossier déjà extrait :
-    python prepare_data.py --data-dir "C:\\path\\to\\bug_not_binarized"
-"""
-
 from __future__ import annotations
 
 import argparse

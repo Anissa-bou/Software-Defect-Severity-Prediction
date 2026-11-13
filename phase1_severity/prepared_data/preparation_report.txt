@@ -1,0 +1,15 @@
+RAPPORT DE PREPARATION DES DONNEES - PHASE 1
+============================================
+Archive utilisée : bug_not_binarized.zip
+Nombre de versions de projets : 17
+Nombre total de classes par configuration : 6325
+
+
+Les valeurs manquantes des métriques sont signalées ici.
+Elles seront remplacées pendant les expériences, à partir des données d'entraînement de chaque fold.
+
+Résultats des quatre configurations :
+- 01_traditional_20_metrics.csv : 6325 classes, 20 métriques, 0 valeurs manquantes ; HEALTHY=3693, SLIGHTLY_DEFECTED=2089, SERIOUSLY_DEFECTED=543
+- 02_new_10_metrics.csv : 6325 classes, 10 métriques, 76 valeurs manquantes ; HEALTHY=3693, SLIGHTLY_DEFECTED=2089, SERIOUSLY_DEFECTED=543
+- 03_selected_26_metrics.csv : 6325 classes, 26 métriques, 76 valeurs manquantes ; HEALTHY=3693, SLIGHTLY_DEFECTED=2089, SERIOUSLY_DEFECTED=543
+- 04_all_30_metrics.csv : 6325 classes, 30 métriques, 76 valeurs manquantes ; HEALTHY=3693, SLIGHTLY_DEFECTED=2089, SERIOUSLY_DEFECTED=543

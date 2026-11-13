@@ -1,0 +1,13 @@
+﻿dataset,severity_label,class_count,missing_feature_values,total_classes,number_of_metrics
+01_traditional_20_metrics.csv,HEALTHY,3693,0,6325,20
+01_traditional_20_metrics.csv,SLIGHTLY_DEFECTED,2089,0,6325,20
+01_traditional_20_metrics.csv,SERIOUSLY_DEFECTED,543,0,6325,20
+02_new_10_metrics.csv,HEALTHY,3693,76,6325,10
+02_new_10_metrics.csv,SLIGHTLY_DEFECTED,2089,76,6325,10
+02_new_10_metrics.csv,SERIOUSLY_DEFECTED,543,76,6325,10
+03_selected_26_metrics.csv,HEALTHY,3693,76,6325,26
+03_selected_26_metrics.csv,SLIGHTLY_DEFECTED,2089,76,6325,26
+03_selected_26_metrics.csv,SERIOUSLY_DEFECTED,543,76,6325,26
+04_all_30_metrics.csv,HEALTHY,3693,76,6325,30
+04_all_30_metrics.csv,SLIGHTLY_DEFECTED,2089,76,6325,30
+04_all_30_metrics.csv,SERIOUSLY_DEFECTED,543,76,6325,30

@@ -14,9 +14,9 @@ Each class belongs to one of three categories:
 
 Four configurations are used in the experiments:
 
-1. **Basic:** 20 traditional metrics.
-2. **New:** 10 proposed metrics.
-3. **Selected:** 20 traditional metrics and 6 selected proposed metrics (TI, PE, NE, PrE, DEx, ER).
+1. **CK/MOOD:** 20 traditional metrics.
+2. **DEX:** 10 proposed metrics.
+3. **Selected:** 20 CK/MOOD metrics and 6 DEX metrics (TI, PE, NE, PrE, DEx, ER).
 4. **Full:** All 30 metrics.
 
 The columns `bug_count`, `class_name`, `project_version`, and `severity_label` are not used as model inputs. The `bug_count` column is only used to create the severity labels and for data checking.

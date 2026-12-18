@@ -1,4 +1,4 @@
-# Phase 1 — Software Defect Severity Prediction
+# Phase 1: Software Defect Severity Prediction
 
 This project studies the prediction of software defect severity using Java classes from 17 PROMISE project versions. The dataset contains 6,325 classes.
 

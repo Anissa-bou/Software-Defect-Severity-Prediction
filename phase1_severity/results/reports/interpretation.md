@@ -1,77 +1,70 @@
+# Results Analysis
 
-# Analyse des résultats — Phase 1
+## Experimental Protocol
 
-## Protocole expérimental
+- Dataset composed of 6,325 Java classes from 17 PROMISE project versions.
+- Three severity categories: HEALTHY (0 bugs), SLIGHTLY_DEFECTED (1–2 bugs), and SERIOUSLY_DEFECTED (more than 2 bugs).
+- Logistic Regression classifier using the One-vs-Rest strategy.
+- Stratified 10-fold cross-validation with `shuffle=True` and `random_state=42`.
+- The same cross-validation splits are used for all four feature configurations to ensure a fair comparison.
+- The model uses `LogisticRegression(solver="lbfgs", max_iter=5000, C=1.0)`, without class weighting.
+- Missing values are imputed using the median, and features are standardized using `StandardScaler`. Both operations are performed within a pipeline and fitted exclusively on the training data of each fold to prevent data leakage.
+- The `bug_count` variable is used only to define the severity categories and is excluded from the model input features.
+- 95% confidence intervals are estimated using percentile bootstrap resampling of the 10 fold-level scores, with 1,000 repetitions.
 
-- Dataset composé de 6 325 classes Java issues de 17 versions de projets PROMISE.
-- Trois catégories de sévérité : HEALTHY (0 bug), SLIGHTLY_DEFECTED (1 à 2 bugs) et SERIOUSLY_DEFECTED (plus de 2 bugs).
-- Utilisation d'une régression logistique avec la stratégie One-vs-Rest.
-- Validation croisée stratifiée à 10 plis, avec `shuffle=True` et `random_state=42`.
-- Les mêmes partitions sont utilisées pour les quatre configurations.
-- Le modèle utilise `LogisticRegression(solver="lbfgs", max_iter=5000, C=1.0)`, sans pondération des classes.
-- Les valeurs manquantes sont remplacées par la médiane et les données sont normalisées avec `StandardScaler`. Ces opérations sont réalisées à l'intérieur du pipeline, uniquement sur les données d'entraînement de chaque pli.
-- La variable `bug_count` est utilisée pour définir les catégories, mais elle n'est pas utilisée comme variable d'entrée du modèle.
-- Les intervalles de confiance à 95 % sont calculés par bootstrap percentile sur les scores des 10 plis, avec 1 000 répétitions.
+## Results
 
-## Résultats
-
-| Configuration | AUC-OVR moyenne | F1 macro moyen | Accuracy moyenne |
+| Configuration | Mean AUC-OVR | Mean Macro-F1 | Mean Accuracy |
 |---|---:|---:|---:|
-| Basic — 20 métriques classiques | 0.7286 | 0.4469 | 0.6225 |
-| New — 10 nouvelles métriques | 0.7197 | 0.4028 | 0.6111 |
-| Selected — 20 classiques + 6 nouvelles | 0.7501 | 0.4825 | 0.6375 |
-| Full — 30 métriques | 0.7503 | 0.4842 | 0.6379 |
+| CK/MOOD — 20 traditional metrics | 0.7286 | 0.4469 | 0.6225 |
+| DEX — 10 DEX metrics | 0.7197 | 0.4028 | 0.6111 |
+| Selected — 20 traditional + 6 DEX metrics | 0.7501 | 0.4825 | 0.6375 |
+| Full — 30 metrics | 0.7503 | 0.4842 | 0.6379 |
 
-Les moyennes, les écarts-types et les intervalles de confiance détaillés sont disponibles dans `performance_summary.csv`.
+Detailed means, standard deviations, and confidence intervals are available in `performance_summary.csv`.
 
-## Interprétation
+## Interpretation
 
-La configuration New obtient des résultats inférieurs à ceux de Basic, notamment pour le F1 macro. Les dix nouvelles métriques utilisées seules ne donnent donc pas de meilleurs résultats que les vingt métriques classiques.
+The DEX configuration, which relies exclusively on the ten DEX metrics, achieves lower performance than CK/MOOD across all three evaluation metrics. In particular, its Macro-F1 is 0.4028, compared with 0.4469 for CK/MOOD. These results indicate that the DEX metrics, when used independently, do not outperform traditional object-oriented metrics under the experimental setting considered.
 
-L'ajout de six nouvelles métriques à la configuration Basic améliore les trois scores. La configuration Selected atteint une AUC-OVR de 0.7501 et un F1 macro de 0.4825.
+In contrast, combining six DEX metrics with the CK/MOOD configuration improves all three evaluation metrics. The Selected configuration achieves an AUC-OVR of 0.7501, a Macro-F1 of 0.4825, and an accuracy of 0.6375. This improvement suggests that the selected DEX metrics provide complementary information when combined with traditional object-oriented metrics.
 
-La configuration Full obtient les meilleurs scores moyens, avec une AUC-OVR de 0.7503 et un F1 macro de 0.4842. Cependant, la différence avec Selected est très faible. Les résultats ne montrent pas de différence importante entre ces deux configurations.
+The Full configuration achieves the highest mean scores, with an AUC-OVR of 0.7503, a Macro-F1 of 0.4842, and an accuracy of 0.6379. However, the differences compared with Selected are very small. Therefore, the results do not indicate a substantial advantage from using all ten DEX metrics rather than the six included in Selected.
 
-Le F1 macro est particulièrement utile dans cette expérience, car les trois catégories ne contiennent pas le même nombre de classes.
+Macro-F1 is particularly relevant in this experiment because it gives equal weight to the three severity categories, regardless of their support. It therefore complements accuracy, which can be more strongly influenced by the majority class.
 
-## Répartition des classes et limites du modèle
+## Class Distribution and Model Limitations
 
-La répartition des classes dans le dataset est la suivante :
+The class distribution in the dataset is as follows:
 
-- HEALTHY : 3 693 classes (58,4 %).
-- SLIGHTLY_DEFECTED : 2 089 classes (33,0 %).
-- SERIOUSLY_DEFECTED : 543 classes (8,6 %).
+- HEALTHY: 3,693 classes (58.4%).
+- SLIGHTLY_DEFECTED: 2,089 classes (33.0%).
+- SERIOUSLY_DEFECTED: 543 classes (8.6%).
 
-Cette différence entre les effectifs peut influencer les performances du modèle.
+This distribution reveals an imbalance among the three categories. HEALTHY is the majority class, whereas SERIOUSLY_DEFECTED is substantially less represented. This imbalance should be considered when interpreting the classification results, particularly for the minority classes. Furthermore, the classifier is trained without class weighting.
 
-Pour la configuration Full, la matrice de confusion montre que 109 classes sur 543 de la catégorie SERIOUSLY_DEFECTED sont correctement reconnues, soit un rappel d'environ 20,1 %.
+For the Full configuration, the confusion matrix shows that 109 out of 543 SERIOUSLY_DEFECTED classes are correctly classified, corresponding to a recall of approximately 20.1%. Thus, despite the overall performance achieved, the model has difficulty identifying classes with the highest severity level.
 
-Le modèle reconnaît donc mieux les classes HEALTHY que les classes les plus sévèrement affectées. Malgré les bons résultats globaux, la détection des classes SERIOUSLY_DEFECTED reste une difficulté importante.
+These observations highlight differences in the model's ability to recognize the three categories. HEALTHY classes are generally more effectively identified, whereas detecting SERIOUSLY_DEFECTED classes remains a major limitation of the approach. This emphasizes the importance of examining class-wise performance in addition to aggregate evaluation metrics.
 
-## Tests statistiques
+## Statistical Tests
 
-### Test de Mann–Whitney U
+### Mann–Whitney U Test
 
-Le test de Mann–Whitney U est appliqué séparément à chaque classe selon la stratégie One-vs-Rest.
+The Mann–Whitney U test is applied separately to each of the three classes using a One-vs-Rest approach.
 
-Pour chaque classe, les probabilités prédites sont comparées entre deux groupes : les observations appartenant réellement à cette classe et les observations appartenant aux deux autres classes.
+For each class, the predicted probabilities assigned to that class are compared between two groups: observations that actually belong to the target class and observations belonging to the other two classes.
 
-L'hypothèse testée est que les probabilités sont plus élevées pour les observations appartenant réellement à la classe étudiée.
+The alternative hypothesis assumes that predicted probabilities are generally higher for observations that truly belong to the target class.
 
-Les trois p-values obtenues pour chaque configuration sont corrigées avec la méthode de Holm. Ce test permet d'évaluer la capacité du modèle à distinguer chaque classe, mais ne compare pas directement les configurations entre elles.
+The three resulting p-values for each configuration are adjusted using the Holm correction to account for multiple comparisons. This test evaluates the model's ability to assign higher probabilities to observations belonging to each class, but it does not directly compare the different feature configurations.
 
-### Test de Wilcoxon signé-rang
+### Wilcoxon Signed-Rank Test
 
-Le test de Wilcoxon est utilisé pour comparer les scores AUC-OVR et F1 macro de chaque configuration avec ceux de Basic.
+The Wilcoxon signed-rank test is used to compare the performance of each feature configuration against CK/MOOD, which serves as the baseline configuration.
 
-La comparaison est effectuée sur les dix plis de validation croisée. Les mêmes partitions étant utilisées pour toutes les configurations, les comparaisons sont appariées.
+Comparisons are performed separately for AUC-OVR and Macro-F1 using the scores obtained across the ten cross-validation folds. Since the same folds are used for all configurations, the comparisons are paired.
 
-Les p-values sont corrigées avec la méthode de Holm, séparément pour l'AUC-OVR et le F1 macro.
+The p-values are adjusted using the Holm correction, separately for AUC-OVR and Macro-F1.
 
-Ces résultats doivent être interprétés avec prudence, car les scores des plis d'une validation croisée ne sont pas totalement indépendants.
-
-## Comparaison avec le mémoire
-
-Les résultats de cette expérience sont comparés aux valeurs présentées dans le mémoire précédent. Les valeurs de référence et les écarts sont disponibles dans `comparison_with_memoire.csv`.
-
-Les résultats obtenus sont proches de ceux du mémoire, mais ils ne sont pas identiques. Ces différences peuvent être liées aux paramètres du modèle, à la graine utilisée, au découpage des données ou au prétraitement.
+These tests help determine whether the observed performance differences between configurations are statistically significant. However, the results should be interpreted cautiously because scores obtained from different folds in cross-validation are not fully independent.

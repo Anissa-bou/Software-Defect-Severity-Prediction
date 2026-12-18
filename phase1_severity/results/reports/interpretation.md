@@ -3,7 +3,7 @@
 ## Experimental Protocol
 
 - Dataset composed of 6,325 Java classes from 17 PROMISE project versions.
-- Three severity categories: HEALTHY (0 bugs), SLIGHTLY_DEFECTED (1–2 bugs), and SERIOUSLY_DEFECTED (more than 2 bugs).
+- Three severity categories: HEALTHY (0 bugs), SLIGHTLY_DEFECTED (1 - 2 bugs), and SERIOUSLY_DEFECTED (more than 2 bugs).
 - Logistic Regression classifier using the One-vs-Rest strategy.
 - Stratified 10-fold cross-validation with `shuffle=True` and `random_state=42`.
 - The same cross-validation splits are used for all four feature configurations to ensure a fair comparison.
@@ -16,10 +16,10 @@
 
 | Configuration | Mean AUC-OVR | Mean Macro-F1 | Mean Accuracy |
 |---|---:|---:|---:|
-| CK/MOOD — 20 traditional metrics | 0.7286 | 0.4469 | 0.6225 |
-| DEX — 10 DEX metrics | 0.7197 | 0.4028 | 0.6111 |
-| Selected — 20 traditional + 6 DEX metrics | 0.7501 | 0.4825 | 0.6375 |
-| Full — 30 metrics | 0.7503 | 0.4842 | 0.6379 |
+| CK/MOOD: 20 traditional metrics | 0.7286 | 0.4469 | 0.6225 |
+| DEX: 10 DEX metrics | 0.7197 | 0.4028 | 0.6111 |
+| Selected: 20 traditional + 6 DEX metrics | 0.7501 | 0.4825 | 0.6375 |
+| Full: 30 metrics | 0.7503 | 0.4842 | 0.6379 |
 
 Detailed means, standard deviations, and confidence intervals are available in `performance_summary.csv`.
 
